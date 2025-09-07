@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - StyleMart</title>
+    <script src="/js/header-loader.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            line-height: 1.6;
+        }
+
+        /* Header styles are now in unified header component */
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .orders-header {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .order-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .order-header {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .order-info {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .order-detail {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .order-label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 0.25rem;
+        }
+
+        .order-value {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .order-status {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-confirmed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-shipped {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-delivered {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .order-items {
+            padding: 1.5rem;
+        }
+
+        .order-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 1rem;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: #2c3e50;
+        }
+
+        .item-variant {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .item-price {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+
+        .item-total {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .order-total {
+            background: #f8f9fa;
+            padding: 1rem 1.5rem;
+            text-align: right;
+            font-weight: 600;
+            color: #2c3e50;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .tracking-section {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .tracking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .tracking-title {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .tracking-number {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .tracking-timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .tracking-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0.5rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e9ecef;
+        }
+
+        .tracking-step {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding-left: 1rem;
+        }
+
+        .tracking-step::before {
+            content: '';
+            position: absolute;
+            left: -0.5rem;
+            top: 0.25rem;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background: #e9ecef;
+            border: 3px solid white;
+        }
+
+        .tracking-step.completed::before {
+            background: #28a745;
+        }
+
+        .tracking-step.active::before {
+            background: #007bff;
+        }
+
+        .tracking-step-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.25rem;
+        }
+
+        .tracking-step-date {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .tracking-step-description {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .delivery-info {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .delivery-info h4 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .delivery-details {
+            color: #6c757d;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: #7f8c8d;
+        }
+
+        .no-orders {
+            text-align: center;
+            padding: 3rem;
+            color: #7f8c8d;
+        }
+
+        .no-orders-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .continue-shopping {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            transition: background 0.3s;
+        }
+
+        .continue-shopping:hover {
+            background: #5a67d8;
+        }
+
+        @media (max-width: 768px) {
+            .order-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .order-info {
+                gap: 1rem;
+            }
+            
+            .order-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .item-image {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Unified Header will be loaded automatically -->
+
+    <div class="container">
+        <div class="orders-header">
+            <h1>My Orders</h1>
+            <p>Track and manage your orders</p>
+        </div>
+
+        <div id="ordersContainer">
+            <div class="loading">Loading your orders...</div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOrders();
+        });
+
+        async function loadOrders() {
+            try {
+                const response = await fetch('/orders');
+                if (response.ok) {
+                    const orders = await response.json();
+                    console.log('Orders received:', orders); // Debug log
+                    displayOrders(orders);
+                } else {
+                    console.log('Response not ok:', response.status); // Debug log
+                    showNoOrders();
+                }
+            } catch (error) {
+                console.error('Error loading orders:', error);
+                showNoOrders();
+            }
+        }
+
+        function displayOrders(orders) {
+            console.log('Displaying orders:', orders); // Debug log
+            if (orders.length === 0) {
+                showNoOrders();
+                return;
+            }
+
+            const ordersHTML = orders.map(order => {
+                console.log('Processing order:', order); // Debug log
+                console.log('Order items:', order.orderItems); // Debug log
+                return `
+                <div class="order-card">
+                    <div class="order-header">
+                        <div class="order-info">
+                            <div class="order-detail">
+                                <span class="order-label">Order Number</span>
+                                <span class="order-value">${order.orderNumber}</span>
+                            </div>
+                            <div class="order-detail">
+                                <span class="order-label">Order Date</span>
+                                <span class="order-value">${formatDate(order.createdAt)}</span>
+                            </div>
+                            <div class="order-detail">
+                                <span class="order-label">Total Amount</span>
+                                <span class="order-value">₹${order.totalAmount}</span>
+                            </div>
+                        </div>
+                        <div class="order-status status-${order.status.toLowerCase()}">
+                            ${order.status}
+                        </div>
+                    </div>
+                    <div class="order-items">
+                        ${(order.orderItems && order.orderItems.length > 0) ? order.orderItems.map(item => `
+                            <div class="order-item">
+                                <img src="${item.productImage || '/assest/logo.jpg'}" 
+                                     alt="${item.productName}" class="item-image" onerror="this.src='/assest/logo.jpg'">
+                                <div class="item-details">
+                                    <div class="item-name">${item.productName}</div>
+                                    <div class="item-variant">Qty: ${item.quantity} | Size: ${item.size || 'N/A'} | Color: ${item.color || 'N/A'}</div>
+                                    <div class="item-price">₹${item.price} each</div>
+                                </div>
+                                <div class="item-total">
+                                    <strong>₹${item.subtotal}</strong>
+                                </div>
+                            </div>
+                        `).join('') : '<div class="order-item"><p>No items found for this order</p></div>'}
+                    </div>
+                    <div class="order-total">
+                        Total: ₹${order.totalAmount}
+                    </div>
+                    ${generateTrackingSection(order)}
+                </div>
+            `;
+            }).join('');
+
+            document.getElementById('ordersContainer').innerHTML = ordersHTML;
+        }
+
+        function generateTrackingSection(order) {
+            const status = order.status;
+            const trackingNumber = order.trackingNumber;
+            const courierName = order.courierName;
+            const estimatedDelivery = order.estimatedDeliveryDate;
+            const shippedDate = order.shippedDate;
+            const deliveredDate = order.deliveredDate;
+            
+            let trackingHTML = `
+                <div class="tracking-section">
+                    <div class="tracking-header">
+                        <div class="tracking-title">📦 Order Tracking</div>
+                        ${trackingNumber ? `<div class="tracking-number">${trackingNumber}</div>` : ''}
+                    </div>
+                    <div class="tracking-timeline">
+            `;
+            
+            // Order Placed
+            trackingHTML += `
+                <div class="tracking-step completed">
+                    <div class="tracking-step-title">Order Placed</div>
+                    <div class="tracking-step-date">${formatDate(order.createdAt)}</div>
+                    <div class="tracking-step-description">Your order has been confirmed and is being processed</div>
+                </div>
+            `;
+            
+            // Order Confirmed
+            if (['CONFIRMED', 'SHIPPED', 'DELIVERED'].includes(status)) {
+                trackingHTML += `
+                    <div class="tracking-step completed">
+                        <div class="tracking-step-title">Order Confirmed</div>
+                        <div class="tracking-step-date">${formatDate(order.createdAt)}</div>
+                        <div class="tracking-step-description">Your order has been confirmed and is ready for shipping</div>
+                    </div>
+                `;
+            } else {
+                trackingHTML += `
+                    <div class="tracking-step ${status === 'PENDING' ? 'active' : ''}">
+                        <div class="tracking-step-title">Order Confirmed</div>
+                        <div class="tracking-step-description">Your order is being processed</div>
+                    </div>
+                `;
+            }
+            
+            // Shipped
+            if (['SHIPPED', 'DELIVERED'].includes(status)) {
+                trackingHTML += `
+                    <div class="tracking-step completed">
+                        <div class="tracking-step-title">Shipped</div>
+                        <div class="tracking-step-date">${shippedDate ? formatDate(shippedDate) : formatDate(order.createdAt)}</div>
+                        <div class="tracking-step-description">
+                            ${courierName ? `Shipped via ${courierName}` : 'Your order has been shipped'}
+                            ${trackingNumber ? `<br>Tracking: ${trackingNumber}` : ''}
+                        </div>
+                    </div>
+                `;
+            } else {
+                trackingHTML += `
+                    <div class="tracking-step ${status === 'CONFIRMED' ? 'active' : ''}">
+                        <div class="tracking-step-title">Shipped</div>
+                        <div class="tracking-step-description">Your order will be shipped soon</div>
+                    </div>
+                `;
+            }
+            
+            // Delivered
+            if (status === 'DELIVERED') {
+                trackingHTML += `
+                    <div class="tracking-step completed">
+                        <div class="tracking-step-title">Delivered</div>
+                        <div class="tracking-step-date">${deliveredDate ? formatDate(deliveredDate) : 'Recently'}</div>
+                        <div class="tracking-step-description">Your order has been delivered successfully</div>
+                    </div>
+                `;
+            } else {
+                trackingHTML += `
+                    <div class="tracking-step ${status === 'SHIPPED' ? 'active' : ''}">
+                        <div class="tracking-step-title">Delivered</div>
+                        <div class="tracking-step-description">
+                            ${estimatedDelivery ? `Expected by ${formatDate(estimatedDelivery)}` : 'Estimated delivery in 3-5 business days'}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            trackingHTML += `
+                    </div>
+                    <div class="delivery-info">
+                        <h4>📍 Delivery Address</h4>
+                        <div class="delivery-details">
+                            ${order.shippingFullName}<br>
+                            ${order.shippingAddressLine1}<br>
+                            ${order.shippingAddressLine2 ? order.shippingAddressLine2 + '<br>' : ''}
+                            ${order.shippingCity}, ${order.shippingState} ${order.shippingPincode}<br>
+                            Phone: ${order.shippingPhoneNumber}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            return trackingHTML;
+        }
+
+        function showNoOrders() {
+            document.getElementById('ordersContainer').innerHTML = `
+                <div class="no-orders">
+                    <div class="no-orders-icon">📦</div>
+                    <h2>No orders yet</h2>
+                    <p>Start shopping to see your orders here!</p>
+                    <a href="/products.html" class="continue-shopping">Start Shopping</a>
+                </div>
+            `;
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-IN', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+    </script>
+</body>
+</html> 
